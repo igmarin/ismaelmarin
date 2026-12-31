@@ -9,7 +9,7 @@ Ismael Marin builds backend systems, developer tools, and AI infrastructure. Rub
 - Other name variants: Ismael Guillermo Marin; Ismael Guillermo Marin Cabrera; Ismael G. Marín C.; Ismael G. Marín Cabrera; Ismael G. Marin Cabrera; Ismael Marín; Ismael Marin
 - Email: ismael.marin@gmail.com
 - Portfolio: https://ismaelmarin.dev/
-- Portfolio bridge: https://igmarin.github.io/
+- Open-source projects: https://igmarin.github.io/
 - Résumé: https://ismaelmarin.dev/resume/
 - PDF résumé: https://ismaelmarin.dev/resume/ismael-marin-resume.pdf
 - GitHub: https://github.com/igmarin
@@ -26,15 +26,16 @@ Career and Dealerware figures come from the PDF résumé linked above.
 
 ## Selected open-source work
 
-- rails-ai-bridge: Rails context files and read-only MCP introspection for AI coding assistants. https://github.com/igmarin/rails-ai-bridge — more than 10,000 total RubyGems downloads as of 2026-09-25 UTC: https://rubygems.org/gems/rails-ai-bridge
-- ruby-skill-bench: Compares AI agent runs with and without added context in isolated Git workspaces, using blind judging. https://github.com/igmarin/ruby-skill-bench — more than 3,000 total RubyGems downloads as of 2026-09-25 UTC: https://rubygems.org/gems/ruby-skill-bench
-- brigid: Rust CLI for guided codebase tutorials. https://github.com/igmarin/brigid
-- rs-guard: I contribute to this Nebula Ideas Rust CLI for multi-provider AI code review in GitHub pull requests and local workflows. https://github.com/nebulaideas/rs-guard
-- rust-core-skills: Rust agent skills covering ownership, type-driven design, error handling, project context, and Cargo testing. https://github.com/igmarin/rust-core-skills
-- pi-vida: Launcher for language-specific coding-agent setups, combining skills, a safety gate, and ticket tracking across Pi and other supported hosts. https://github.com/igmarin/pi-vida
-- elixir-phoenix-skills: Guidance for AI coding assistants working with Phoenix, LiveView, and Ecto. https://github.com/igmarin/elixir-phoenix-skills
+- rails-ai-bridge: Gives AI coding assistants the real schema, routes, and models of a Rails app through generated files and a read-only MCP server. https://github.com/igmarin/rails-ai-bridge — more than 14,000 total RubyGems downloads as of 2026-12-31 UTC: https://rubygems.org/gems/rails-ai-bridge
+- ruby-skill-bench: Runs the same task with and without a skill (a file of instructions for an AI coding agent), has a blind judge score each result, and shows the difference. https://github.com/igmarin/ruby-skill-bench — more than 5,000 total RubyGems downloads as of 2026-12-31 UTC: https://rubygems.org/gems/ruby-skill-bench
+- fabrikmsta: Takes a GitHub issue with acceptance criteria through planning, building, checks, and review to a pull request. By default a person merges it. https://github.com/igmarin/fabrikmsta
+- agnostic-planning-skills: Agent skills for planning and delivery in any language, from ticket to draft pull request, with companion packs for Rails, Ruby, Rust, and Elixir/Phoenix. https://github.com/igmarin/agnostic-planning-skills
+- Ludavela: an offline iOS app of calm games in English and Spanish for older adults (in progress, not released).
+
+Full list of projects with install instructions: https://igmarin.github.io/
 
 ## Writing and media
 
+- Article: "Skills vs. Evals: A Hard Architectural Lesson Tessl Forced Me to Learn" — https://medium.com/@igmarin/skills-vs-evals-a-hard-architectural-lesson-tessl-forced-me-to-learn-d891d0107308
 - Article: "Your JSON Column Is Not a Settings System" — https://medium.com/@igmarin/your-json-column-is-not-a-settings-system-4b7dc46e747f
 - De Mentes Aumentadas: Spanish-language radio segment and podcast about AI and technology — https://open.spotify.com/show/1heMVnJeTE32SFUNzOWdFe

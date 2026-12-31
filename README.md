@@ -23,7 +23,7 @@ public/
 
 ## Design
 
-The site uses a dark layout, DM Serif Display and DM Mono, project cards, and an interactive terminal. Styles live in `public/design.css`; terminal and mobile menu behavior lives in `public/elements.js`.
+The site uses a dark layout, DM Serif Display and DM Mono, ruled lists, and an interactive terminal. [DESIGN.md](DESIGN.md) has the rules. Styles live in `public/design.css`; terminal and mobile menu behavior lives in `public/elements.js`.
 
 ## Local preview
 
@@ -46,6 +46,6 @@ wrangler pages deploy public
 - Portfolio: https://ismaelmarin.dev/
 - Résumé: https://ismaelmarin.dev/resume/
 
-The PDF résumé in `public/resume/` is the source for career dates and Dealerware figures. RubyGems download thresholds in the site copy were checked on 2026-09-25 UTC and link to their package pages.
+The PDF résumé in `public/resume/` is the source for career dates and Dealerware figures. RubyGems download thresholds in the site copy were checked on 2026-12-31 UTC and link to their package pages. They appear in `index.html`, `resume/index.html`, `llms.txt`, and `resume/llms-resume.txt`; update all four together.
 
 Legacy project page paths redirect to their current GitHub Pages versions via `public/_redirects`.
