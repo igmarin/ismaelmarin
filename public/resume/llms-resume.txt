@@ -23,7 +23,7 @@ Software engineer and technical leader with experience building backend systems,
 
 ## Skills
 
-- Backend: Ruby on Rails, Rust, Elixir/Phoenix, Python, Hanami, PostgreSQL, Redis, Sidekiq, OpenSearch, Docker, AWS, APIs, and system architecture.
+- Backend: Ruby on Rails, Rust, Elixir/Phoenix, Python, PostgreSQL, Redis, Sidekiq, OpenSearch, Docker, AWS, APIs, and system architecture.
 - AI and developer tools: MCP, Rails context and read-only introspection, LLM integration, agent evaluation.
 - Leadership: engineering teams, ADRs/RFCs, mentoring, product planning, and TDD.
 

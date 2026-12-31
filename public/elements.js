@@ -42,11 +42,15 @@ function initMobileMenu() {
         // Create Mobile Drawer
         const drawer = document.createElement('div');
         drawer.className = 'mobile-drawer';
+        drawer.id = 'mobile-drawer';
+        menuBtn.setAttribute('aria-controls', drawer.id);
         
         const setOpen = (open) => {
             drawer.classList.toggle('open', open);
             menuBtn.classList.toggle('active', open);
             menuBtn.setAttribute('aria-expanded', String(open));
+            // The drawer is last in the page, so move keyboard focus to it
+            if (open) drawer.querySelector('a').focus();
         };
 
         // Clone nav links for mobile drawer

@@ -28,7 +28,6 @@
     --rounded-sm: 0.125rem;
     --rounded-md: 0.375rem;
     --rounded-lg: 0.5rem;
-    --rounded-full: 9999px;
 
     /* Space */
     --container-max: 1100px;
@@ -235,6 +234,7 @@ p, li, dd {
 .mobile-drawer.open {
     visibility: visible;
     transform: none;
+    transition: transform 0.4s var(--ease-out);
 }
 
 .mobile-drawer .nav-link {
