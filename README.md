@@ -35,7 +35,7 @@ python3 -m http.server 8000 --directory public
 
 ## Deploy
 
-Deploy to Cloudflare Pages:
+Cloudflare Pages deploys every push to `main` and builds a preview for each pull request. To deploy by hand:
 
 ```bash
 wrangler pages deploy public
