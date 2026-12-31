@@ -10,9 +10,7 @@
         TYPING_SPEED: 60,
         INTRO_DELAY: 400,
         OUTPUT_DELAY: 500,
-        START_DELAY: 500,
-        SCROLL_FIX_DELAY: 3000,
-        HEADER_OFFSET: 90
+        START_DELAY: 500
     };
 
     // Store timer for cleanup
@@ -20,8 +18,6 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         initMobileMenu();
-        initSpotlightGlows();
-        initSmoothScroll();
         initTerminalWidget();
     });
 
@@ -31,7 +27,9 @@
 function initMobileMenu() {
     const menuBtn = document.createElement('button');
     menuBtn.className = 'menu-btn';
-    menuBtn.ariaLabel = 'Toggle navigation menu';
+    menuBtn.type = 'button';
+    menuBtn.setAttribute('aria-label', 'Navigation menu');
+    menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.innerHTML = '<span></span><span></span><span></span>';
 
     const navbarContainer = document.querySelector('.navbar-container');
@@ -44,15 +42,22 @@ function initMobileMenu() {
         // Create Mobile Drawer
         const drawer = document.createElement('div');
         drawer.className = 'mobile-drawer';
+        drawer.id = 'mobile-drawer';
+        menuBtn.setAttribute('aria-controls', drawer.id);
         
+        const setOpen = (open) => {
+            drawer.classList.toggle('open', open);
+            menuBtn.classList.toggle('active', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            // The drawer is last in the page, so move keyboard focus to it
+            if (open) drawer.querySelector('a').focus();
+        };
+
         // Clone nav links for mobile drawer
         const links = navLinks.querySelectorAll('a');
         links.forEach(link => {
             const clonedLink = link.cloneNode(true);
-            clonedLink.addEventListener('click', () => {
-                drawer.classList.remove('open');
-                menuBtn.classList.remove('active');
-            });
+            clonedLink.addEventListener('click', () => setOpen(false));
             drawer.appendChild(clonedLink);
         });
 
@@ -67,9 +72,12 @@ function initMobileMenu() {
         document.body.appendChild(drawer);
 
         // Toggle Event
-        menuBtn.addEventListener('click', () => {
-            menuBtn.classList.toggle('active');
-            drawer.classList.toggle('open');
+        menuBtn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                setOpen(false);
+                menuBtn.focus();
+            }
         });
     }
 }
@@ -113,10 +121,10 @@ function initTerminalWidget() {
         help: () => {
             printLine('Available commands:<br>' +
                       '  <span class="text-primary">about</span>     - Profile summary<br>' +
-                      '  <span class="text-primary">projects</span>  - Review projects gallery<br>' +
-                      '  <span class="text-primary">skills</span>    - Technical stack blueprint<br>' +
-                      '  <span class="text-primary">contact</span>   - Get connectivity credentials<br>' +
-                      '  <span class="text-primary">clear</span>     - Clear shell terminal screen');
+                      '  <span class="text-primary">projects</span>  - Open-source projects<br>' +
+                      '  <span class="text-primary">skills</span>    - Technical stack<br>' +
+                      '  <span class="text-primary">contact</span>   - Email and profiles<br>' +
+                      '  <span class="text-primary">clear</span>     - Clear the screen');
         },
         about: () => {
             printLine('<span class="text-text-primary">Ismael Marin</span><br>' +
@@ -126,21 +134,18 @@ function initTerminalWidget() {
                       'Open to: Full-time, part-time, and contract work');
         },
         projects: () => {
-            printLine('Selected Projects:<br>' +
-                      '  * <span class="text-primary">Rails AI Bridge</span> - Rails context and read-only MCP introspection.<br>' +
-                      '  * <span class="text-tertiary">Ruby Skill Bench</span> - Evaluate the effect of added agent context.<br>' +
-                      '  * <span class="text-secondary">Brigid</span> - Rust CLI for guided codebase tutorials.<br>' +
-                      '  * <span class="text-secondary">rs-guard</span> - Multi-provider Rust code review; I contribute to the project.<br>' +
-                      '  * <span class="text-secondary">Rust Core Skills</span> - Rust guidance for ownership, types, errors, and Cargo TDD.<br>' +
-                      '  * <span class="text-secondary">pi-vida</span> - Language-specific agent setups with skills, safety gates, and ticket tracking.<br>' +
-                      '  * <span class="text-secondary">Elixir Phoenix Skills</span> - Guidance for Phoenix, LiveView, and Ecto.');
+            printLine('Open-source projects:<br>' +
+                      '  * <a class="text-primary" href="https://github.com/igmarin/rails-ai-bridge" target="_blank">rails-ai-bridge</a> - the real schema, routes, and models for AI assistants.<br>' +
+                      '  * <a class="text-primary" href="https://github.com/igmarin/ruby-skill-bench" target="_blank">ruby-skill-bench</a> - the same task with and without a skill, scored.<br>' +
+                      '  * <a class="text-primary" href="https://github.com/igmarin/fabrikmsta" target="_blank">fabrikmsta</a> - from GitHub issue to a pull request ready for review.<br>' +
+                      'More: <a class="text-tertiary" href="https://igmarin.github.io/" target="_blank">igmarin.github.io</a>');
         },
         skills: () => {
             printLine('Technical stack:<br>' +
                       '  [Languages]  : Ruby, Rust, Elixir, Python<br>' +
-                      '  [Frameworks] : Rails, Phoenix, Hanami<br>' +
-                      '  [Systems]    : PostgreSQL, Redis, OpenSearch, AWS, Docker<br>' +
-                      '  [AI Work]    : MCP, LLM integration, agent skills, evals');
+                      '  [Frameworks] : Rails, Phoenix<br>' +
+                      '  [Systems]    : Sidekiq, PostgreSQL, Redis, OpenSearch, AWS, Docker, GitHub Actions<br>' +
+                      '  [AI Work]    : MCP, agent evals, context engineering, LLM integration, local models');
         },
         contact: () => {
             printLine('Contact:<br>' +
@@ -211,6 +216,9 @@ function initTerminalWidget() {
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'terminal-input';
+        input.setAttribute('aria-label', 'Terminal command');
+        input.autocomplete = 'off';
+        input.style.minWidth = '0';
         input.style.background = 'transparent';
         input.style.border = 'none';
         input.style.outline = 'none';
@@ -334,47 +342,5 @@ function initTerminalWidget() {
     });
 }
 
-
-/**
- * 3D Spotlight/Glow Effect following Cursor on Cards
- */
-function initSpotlightGlows() {
-    const cards = document.querySelectorAll('.glass-card');
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position inside element
-            const y = e.clientY - rect.top;  // y position inside element
-
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
-}
-
-/**
- * Smooth Scroll Anchor Navigation
- */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetEl = document.querySelector(targetId);
-            if (targetEl) {
-                e.preventDefault();
-                const headerOffset = TIMING.HEADER_OFFSET;
-                const elementPosition = targetEl.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-}
 
 })();

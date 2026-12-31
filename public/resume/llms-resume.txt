@@ -23,7 +23,7 @@ Software engineer and technical leader with experience building backend systems,
 
 ## Skills
 
-- Backend: Ruby on Rails, Rust, Elixir/Phoenix, Python, Hanami, PostgreSQL, Redis, Sidekiq, OpenSearch, Docker, AWS, APIs, and system architecture.
+- Backend: Ruby on Rails, Rust, Elixir/Phoenix, Python, PostgreSQL, Redis, Sidekiq, OpenSearch, Docker, AWS, APIs, and system architecture.
 - AI and developer tools: MCP, Rails context and read-only introspection, LLM integration, agent evaluation.
 - Leadership: engineering teams, ADRs/RFCs, mentoring, product planning, and TDD.
 
@@ -51,11 +51,7 @@ Career and Dealerware figures are documented in the PDF résumé linked above.
 
 ## Selected open-source work
 
-- rails-ai-bridge: Rails context and read-only MCP introspection. https://github.com/igmarin/rails-ai-bridge — more than 10,000 total RubyGems downloads as of 2026-09-25 UTC: https://rubygems.org/gems/rails-ai-bridge
-- ruby-skill-bench: Isolated agent comparisons with and without added context, assessed through blind judging. https://github.com/igmarin/ruby-skill-bench — more than 3,000 total RubyGems downloads as of 2026-09-25 UTC: https://rubygems.org/gems/ruby-skill-bench
-- brigid: Rust CLI that turns codebases into guided tutorials. https://github.com/igmarin/brigid
-- rs-guard: I contribute to this Nebula Ideas Rust CLI for multi-provider AI code review in GitHub pull requests and local workflows. https://github.com/nebulaideas/rs-guard
-- rust-core-skills: Rust agent skills covering ownership, type-driven design, error handling, project context, and Cargo testing. https://github.com/igmarin/rust-core-skills
-- pi-vida: Launcher for language-specific coding-agent setups, combining skills, a safety gate, and ticket tracking across Pi and other supported hosts. https://github.com/igmarin/pi-vida
-- elixir-phoenix-skills: Agent skills for idiomatic Elixir and work with Phoenix, LiveView, and Ecto. https://github.com/igmarin/elixir-phoenix-skills
-- agent-mcp-runtime: Rust CLI for managing MCP connections and LLM tool-calling loops. https://github.com/igmarin/agent-mcp-runtime
+- rails-ai-bridge: Gives AI coding assistants the real schema, routes, and models of a Rails app through generated files and a read-only MCP server. https://github.com/igmarin/rails-ai-bridge — more than 14,000 total RubyGems downloads as of 2026-12-31 UTC: https://rubygems.org/gems/rails-ai-bridge
+- ruby-skill-bench: Runs the same task with and without a skill (a file of instructions for an AI coding agent), has a blind judge score each result, and shows the difference. https://github.com/igmarin/ruby-skill-bench — more than 5,000 total RubyGems downloads as of 2026-12-31 UTC: https://rubygems.org/gems/ruby-skill-bench
+- fabrikmsta: Takes a GitHub issue with acceptance criteria through planning, building, checks, and review to a pull request. By default a person merges it. https://github.com/igmarin/fabrikmsta
+- agnostic-planning-skills: Agent skills for planning and delivery in any language, from ticket to draft pull request, with companion packs for Rails, Ruby, Rust, and Elixir/Phoenix. https://github.com/igmarin/agnostic-planning-skills
