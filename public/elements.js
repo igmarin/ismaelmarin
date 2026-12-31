@@ -131,17 +131,17 @@ function initTerminalWidget() {
         },
         projects: () => {
             printLine('Open-source projects:<br>' +
-                      '  * <a class="text-primary" href="https://github.com/igmarin/rails-ai-bridge">rails-ai-bridge</a> - the real schema, routes, and models for AI assistants.<br>' +
-                      '  * <a class="text-primary" href="https://github.com/igmarin/ruby-skill-bench">ruby-skill-bench</a> - the same task with and without a skill, scored.<br>' +
-                      '  * <a class="text-primary" href="https://github.com/igmarin/fabrikmsta">fabrikmsta</a> - from GitHub issue to a pull request ready for review.<br>' +
-                      'More: <a class="text-tertiary" href="https://igmarin.github.io/">igmarin.github.io</a>');
+                      '  * <a class="text-primary" href="https://github.com/igmarin/rails-ai-bridge" target="_blank">rails-ai-bridge</a> - the real schema, routes, and models for AI assistants.<br>' +
+                      '  * <a class="text-primary" href="https://github.com/igmarin/ruby-skill-bench" target="_blank">ruby-skill-bench</a> - the same task with and without a skill, scored.<br>' +
+                      '  * <a class="text-primary" href="https://github.com/igmarin/fabrikmsta" target="_blank">fabrikmsta</a> - from GitHub issue to a pull request ready for review.<br>' +
+                      'More: <a class="text-tertiary" href="https://igmarin.github.io/" target="_blank">igmarin.github.io</a>');
         },
         skills: () => {
             printLine('Technical stack:<br>' +
                       '  [Languages]  : Ruby, Rust, Elixir, Python<br>' +
                       '  [Frameworks] : Rails, Phoenix<br>' +
-                      '  [Systems]    : PostgreSQL, Redis, OpenSearch, AWS, Docker<br>' +
-                      '  [AI Work]    : MCP, agent evals, context engineering, LLM integration');
+                      '  [Systems]    : Sidekiq, PostgreSQL, Redis, OpenSearch, AWS, Docker, GitHub Actions<br>' +
+                      '  [AI Work]    : MCP, agent evals, context engineering, LLM integration, local models');
         },
         contact: () => {
             printLine('Contact:<br>' +

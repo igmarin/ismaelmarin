@@ -62,7 +62,7 @@ A dark page that reads like a well-set document. DM Serif Display carries headin
 ## Layout
 
 - One centered column, 1100px wide at most.
-- Experience, projects, and writing share one pattern, `.entries`: a label column on the left, text on the right, a rule between entries. It stacks into one column below 768px.
+- Experience, projects, and writing share one pattern, `.entries`: a label column on the left, text on the right, a rule between entries. It stacks into one column below 768px. The navigation bar switches to the menu button below 900px.
 - Filled boxes are for the two "Work with me" options and the terminal. Don't put lists of projects in cards.
 - Body text stays under 70 characters per line.
 

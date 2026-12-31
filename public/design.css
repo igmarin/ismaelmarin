@@ -180,6 +180,7 @@ p, li, dd {
 .nav-link {
     color: var(--color-text-secondary);
     font-size: 0.875rem;
+    white-space: nowrap;
     transition: color 0.2s;
 }
 
@@ -192,6 +193,7 @@ p, li, dd {
     flex-direction: column;
     justify-content: center;
     gap: 6px;
+    flex-shrink: 0;
     width: 44px;
     height: 44px;
     margin-left: auto;
@@ -218,6 +220,7 @@ p, li, dd {
     width: 80%;
     max-width: 320px;
     padding: 100px 2rem 20px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -238,7 +241,7 @@ p, li, dd {
     font-size: 1.25rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
     .nav-links { display: flex; }
     .menu-btn, .mobile-drawer { display: none; }
 }
@@ -280,6 +283,17 @@ p, li, dd {
 }
 
 .btn-ghost:hover { border-color: var(--color-primary); }
+
+/* Narrow phones: keep the brand, menu, and call button on one row */
+@media (max-width: 480px) {
+    .container { padding-inline: 1.25rem; }
+    .navbar-container { gap: 0.5rem; }
+    .btn-ghost { padding-inline: 0.75rem; }
+}
+
+@media (max-width: 350px) {
+    .navbar .btn-ghost { display: none; }
+}
 
 /* --- Hero --- */
 .hero-layout {
@@ -343,6 +357,11 @@ p, li, dd {
 
 .terminal-line {
     margin-bottom: 1rem;
+}
+
+.terminal-body a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 .blinking-cursor {
